@@ -7,7 +7,9 @@
     "mcp": true,
     "nightwatch": false,
     "packages": [
-        "livewire/blaze"
+        "livewire/blaze",
+        "nativephp/mobile",
+        "anousss007/blatui"
     ],
     "sail": false,
     "skills": [
@@ -15,6 +17,8 @@
         "livewire-development",
         "pest-testing",
         "tailwindcss-development",
-        "blaze-optimize"
+        "blatui-development",
+        "blaze-optimize",
+        "nativephp-mobile"
     ]
 }

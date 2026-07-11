@@ -17,5 +17,11 @@
         "@rollup/rollup-linux-x64-gnu": "4.9.5",
         "@tailwindcss/oxide-linux-x64-gnu": "^4.0.1",
         "lightningcss-linux-x64-gnu": "^1.29.1"
+    },
+    "devDependencies": {
+        "@alpinejs/anchor": "^3.15.12",
+        "@alpinejs/collapse": "^3.15.12",
+        "@alpinejs/focus": "^3.15.12",
+        "alpinejs": "^3.15.12"
     }
 }

@@ -22,6 +22,7 @@ This application is a Laravel application and its main Laravel ecosystems packag
 - pestphp/pest (PEST) - v4
 - phpunit/phpunit (PHPUNIT) - v12
 - tailwindcss (TAILWINDCSS) - v4
+- alpinejs (ALPINEJS) - v3
 
 ## Skills Activation
 
@@ -162,5 +163,105 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - The `{name}` argument should not include the test suite directory. Use `php artisan make:test --pest SomeFeatureTest` instead of `php artisan make:test --pest Feature/SomeFeatureTest`.
 - Run tests: `php artisan test --compact` or filter: `php artisan test --compact --filter=testName`.
 - Do NOT delete tests without approval.
+
+=== anousss007/blatui rules ===
+
+## BlatUI
+
+BlatUI is shadcn/ui for the Laravel BLAT stack (Blade, Alpine.js, Tailwind CSS v4).
+Components are copy-paste Blade components the user **owns** — copied into
+`resources/views/components/ui/`, not a runtime dependency. Works with or without Livewire.
+
+### Using components
+
+Components live under the `x-ui.` namespace. Use them directly in Blade and prefer
+them over hand-rolled markup:
+
+<code-snippet name="BlatUI components in Blade" lang="blade">
+<x-ui.button variant="outline" size="sm">Save</x-ui.button>
+
+<x-ui.dialog>
+    <x-ui.dialog-trigger>
+        <x-ui.button>Open</x-ui.button>
+    </x-ui.dialog-trigger>
+    <x-ui.dialog-content>
+        <x-ui.dialog-header>
+            <x-ui.dialog-title>Title</x-ui.dialog-title>
+        </x-ui.dialog-header>
+    </x-ui.dialog-content>
+</x-ui.dialog>
+</code-snippet>
+
+Component APIs mirror shadcn/ui. `button` variants: `default`, `secondary`, `outline`,
+`ghost`, `destructive`, `link`; sizes `sm`, `default`, `lg`, `icon`.
+
+### Installing components
+
+A component is only usable if its file exists in `resources/views/components/ui/`.
+If it is missing, add it with the CLI — this copies the Blade source and prints the
+required composer/npm peer packages. Never re-implement a component by hand if BlatUI
+ships it.
+
+<code-snippet name="Add BlatUI components" lang="shell">
+php artisan blatui:add button card dialog   # copies files + their dependencies
+
+php artisan blatui:list                      # browse everything available
+
+php artisan blatui:init                      # verify theme tokens, Alpine, imports
+
+</code-snippet>
+
+### Theming
+
+Every design token is a CSS variable on `:root` / `.dark` / `[data-*]` in
+`resources/css/blatui.css`. Recolor by editing tokens, or design a theme visually at
+https://blatui.remix-it.com/themes and paste the exported CSS into `resources/css/app.css`.
+
+### Machine-readable registry
+
+To read a component's exact source or discover what exists, use the registry
+(shadcn-compatible, every file inlined):
+
+- Index: `https://blatui.remix-it.com/registry.json`
+- One item: `https://blatui.remix-it.com/r/<name>.json`
+  (blocks: `/r/blocks/<name>.json`, charts: `/r/charts/<name>.json`)
+- LLM index: `https://blatui.remix-it.com/llms.txt`
+
+A hosted MCP server is available at `https://blatui.remix-it.com/mcp`, and a local one
+via `php artisan blatui:mcp` (tools: search_registry, get_component, get_example,
+install_command; resources `blatui://component|block|chart/{name}`).
+
+=== nativephp/mobile rules ===
+
+## NativePHP Mobile
+
+- NativePHP Mobile is a Laravel package for building native iOS and Android apps using PHP and native UI components. It runs a full PHP runtime directly on the device with SQLite — no web server required.
+- Documentation: `https://nativephp.com/docs/mobile/3/**`
+- IMPORTANT: Always activate the `nativephp-mobile` skill every time you work on any NativePHP functionality.
+
+### Build Commands — Tell the User, Never Run
+
+**CRITICAL: Never execute any of these commands yourself. Always instruct the user to run them manually in their terminal.**
+
+| Command | Purpose |
+|---|---|
+| `npm run build -- --mode=ios` | Build frontend assets for iOS |
+| `npm run build -- --mode=android` | Build frontend assets for Android |
+| `php artisan native:run ios` | Compile and run on iOS simulator/device |
+| `php artisan native:run android` | Compile and run on Android emulator/device |
+| `php artisan native:run ios --watch` | Build, deploy, then start hot reload — all in one |
+| `php artisan native:watch` | Hot reload (watch for file changes) |
+| `php artisan native:open` | Open project in Xcode or Android Studio |
+
+**Always ask which platform before giving any build or run command.** If the user hasn't specified iOS or Android, ask: "Which platform do you want to build/test on — iOS or Android?" Never assume a platform.
+
+When the platform is confirmed, give the relevant command(s) above and tell the user to run it in their terminal. Do not run it yourself.
+</laravel-boost-guidelines>
+
+</laravel-boost-guidelines>
+
+</laravel-boost-guidelines>
+
+</laravel-boost-guidelines>
 
 </laravel-boost-guidelines>
